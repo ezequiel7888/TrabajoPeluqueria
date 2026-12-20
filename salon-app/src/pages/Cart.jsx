@@ -2,9 +2,17 @@
 import { useCart } from '../context/CartContext';
 import { formatPrice } from '../data/format';
 import { IconTrash, IconCart, IconArrow, IconClose } from '../components/Icons';
+import { useState } from 'react';
 
 export default function Cart() {
   const { items, removeItem, updateQty, clear, total, count } = useCart();
+  const [name, setName] = useState('');
+
+  const handleWhatsAppSubmit = (event) => {
+    event.preventDefault();
+    const message = `Hola, soy ${name.trim()}. Quiero reservar estos productos:\n${items.map(i => `- ${i.name} x${i.qty} (${formatPrice(i.price * i.qty)})`).join('\n')}\nTotal: ${formatPrice(total)}`;
+    window.open(`https://wa.me/5493518116946?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
+  };
 
   return (
     <div className="page">
@@ -85,14 +93,13 @@ export default function Cart() {
                   <span>Total</span>
                   <span>{formatPrice(total)}</span>
                 </div>
-                <a
-                  className="btn btn-primary btn-block"
-                  href={`https://wa.me/5491100000000?text=${encodeURIComponent(`Hola! Quiero reservar estos productos:\n${items.map(i => `- ${i.name} x${i.qty} (${formatPrice(i.price * i.qty)})`).join('\n')}\nTotal: ${formatPrice(total)}`)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Consultar por WhatsApp
-                </a>
+                <form className="cart-whatsapp-form" onSubmit={handleWhatsAppSubmit}>
+                  <label className="field">
+                    <span className="field-label">Tu nombre</span>
+                    <input className="input" type="text" name="name" autoComplete="name" placeholder="¿Cómo te llamás?" minLength="2" value={name} onChange={(event) => setName(event.target.value)} required />
+                  </label>
+                  <button className="btn btn-primary btn-block" type="submit">Consultar por WhatsApp</button>
+                </form>
                 <p className="summary-note">Coordinamos el pago y el retiro directamente con vos por WhatsApp.</p>
               </div>
             </div>

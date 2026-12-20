@@ -25,6 +25,9 @@ export default function Footer() {
             <li><Link to="/catalogo">Catálogo</Link></li>
             <li><Link to="/productos">Productos</Link></li>
             <li><Link to="/turnos">Reservar turno</Link></li>
+            <li><Link to="/galeria">Galería</Link></li>
+            <li><Link to="/equipo">Nuestro equipo</Link></li>
+            <li><Link to="/contacto">Contacto</Link></li>
           </ul>
         </div>
 

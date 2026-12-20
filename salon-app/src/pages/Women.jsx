@@ -1,8 +1,18 @@
 ﻿import ServiceCard from '../components/ServiceCard';
+import { useState } from 'react';
 import { womenCuts } from '../data/catalog';
-import { IconSparkle } from '../components/Icons';
+import { useNavigate } from 'react-router-dom';
+import { IconCalendar, IconSparkle } from '../components/Icons';
+
+const filters = ['Todos', 'Corto', 'Medio', 'Largo', 'Texturizado', 'Voluminoso', 'Rizado'];
 
 export default function Women() {
+  const navigate = useNavigate();
+  const [active, setActive] = useState('Todos');
+  const [query, setQuery] = useState('');
+  const term = query.trim().toLocaleLowerCase('es');
+  const visibleCuts = womenCuts.filter((item) => (active === 'Todos' || item.style === active)
+    && (!term || `${item.name} ${item.description} ${item.style}`.toLocaleLowerCase('es').includes(term)));
   return (
     <div className="page">
       <section className="page-hero">
@@ -26,11 +36,19 @@ export default function Women() {
             </div>
             <div className="section-note"><IconSparkle size={18} /><span>Incluye lavado y brushing</span></div>
           </div>
+          <div className="cut-toolbar">
+            <div className="cut-filters" role="group" aria-label="Filtrar cortes de mujer">
+              {filters.map((filter) => <button key={filter} type="button" className={`filter-pill ${active === filter ? 'active' : ''}`} aria-pressed={active === filter} onClick={() => setActive(filter)}>{filter}</button>)}
+            </div>
+            <input className="input search-input cut-search" type="search" placeholder="Buscar un corte..." value={query} onChange={(event) => setQuery(event.target.value)} aria-label="Buscar cortes de mujer" />
+          </div>
+          <p className="results-count">{visibleCuts.length} {visibleCuts.length === 1 ? 'corte' : 'cortes'}</p>
           <div className="cards-grid">
-            {womenCuts.map((item) => (
-              <ServiceCard key={item.id} item={{ ...item, kind: 'Corte mujer' }} />
+            {visibleCuts.map((item) => (
+              <ServiceCard key={item.id} item={{ ...item, kind: `Corte mujer · ${item.style}` }} onAction={() => navigate(`/turnos?service=${encodeURIComponent(item.id)}`)} actionLabel="Reservar este corte" actionIcon={<IconCalendar size={16} />} />
             ))}
           </div>
+          {visibleCuts.length === 0 && <div className="empty-state"><p className="empty-title">No encontramos ese corte</p><p className="empty-text">Probá con otro nombre o estilo.</p></div>}
         </div>
       </section>
 
