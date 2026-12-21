@@ -147,70 +147,343 @@ TrabajoPeluqueria/
 
 ---
 
-## ¿Qué tiene que hacer mi compañero? (pendientes)
+# Estudio Aura — Hoja de ruta de desarrollo
 
-Hay **3 páginas ya creadas y conectadas** en el proyecto, pero están en blanco/placeholder para que las complete el compañero:
+## Objetivo del proyecto
 
-### 1. Galería (`/galeria`) — `src/pages/Gallery.jsx`
-**Objetivo:** mostrar trabajos reales del salón.
-- Agregar una grilla de fotos de cortes/trabajos (antes y después si se quiere).
-- Puede incluir filtros (hombre/mujer/color/corte).
-- Mantener el mismo estilo de tarjetas e imágenes (proporciones parejas).
-- Reutilizar el `page-hero` y las clases existentes para que se vea consistente.
+Convertir Estudio Aura en una plataforma integral de gestión para peluquerías y salones de belleza.
 
-### 2. Equipo (`/equipo`) — `src/pages/Team.jsx`
-**Objetivo:** presentar a los profesionales del estudio.
-- Crear tarjetas de cada estilista/barbero (foto, nombre, especialidad, experiencia).
-- Opcional: redes sociales o botón para reservar con esa persona.
-- Mantener el diseño coherente con el resto de la web.
+El sistema tendrá dos interfaces principales:
 
-### 3. Contacto (`/contacto`) — `src/pages/Contact.jsx`
-**Objetivo:** facilitar la comunicación con el salón.
-- Agregar formulario de contacto (nombre, email/teléfono, mensaje).
-- Mostrar datos del estudio: dirección, teléfono, horarios, WhatsApp.
-- Opcional: mapa embebido (Google Maps) y links a redes.
-- Validar campos básicos del formulario.
+- **Sitio público:** destinado a clientes que quieran consultar servicios, productos, conocer el establecimiento y reservar turnos.
+- **Panel administrativo:** destinado al propietario y empleados para gestionar turnos, clientes, servicios, productos, inventario, ventas y estadísticas.
 
-### Importante (para que no se rompa nada)
-- **No cambiar las rutas** ya definidas en `src/App.jsx` (`/galeria`, `/equipo`, `/contacto`).
-- **No borrar** las páginas existentes ni el contexto del carrito (`CartContext`).
-- Usar los componentes/estilos que ya existen (`container`, `section`, `page-hero`, `btn`, `card`, etc.) para mantener el mismo diseño.
-- Si agrega imágenes, tratar de que tengan proporciones similares (para que las tarjetas no queden desparejas).
-- Si agrega nuevos links en el menú, hacerlo en `src/components/Navbar.jsx` y/o `src/components/Footer.jsx`.
-- Probar en celular (responsive) antes de subir cambios.
-- Correr `npm run build` antes de commitear para verificar que no haya errores.
-
-### Cómo trabajar y subir cambios
-```bash
-cd salon-app
-npm install
-npm run dev
-# hacer cambios...
-npm run build
-```
-Luego commitear y pushear al repo desde la raíz del proyecto.
+El objetivo a largo plazo es desarrollar una plataforma reutilizable y configurable para diferentes peluquerías y establecimientos de belleza.
 
 ---
 
-## Ideas extra (para seguir mejorando)
+## Estado actual
 
-- **Panel de administración**: para cargar/editar cortes y productos sin tocar código.
-- **Backend real** para turnos (hoy se guardan en localStorage del navegador).
-- **Login de clientes** para ver historial de turnos.
-- **Confirmación de turno por WhatsApp/email**.
-- **Selección de profesional** al reservar (cuando esté la página de Equipo).
-- **Servicios extra**: coloración, barbería, tratamientos, alisados, etc.
-- **Galería antes/después** con slider comparador.
-- **Reseñas/testimonios** de clientes.
-- **Promociones/combos** (ej: corte + barba, corte + tratamiento).
-- **Buscador/filtro también en productos** (por categoría o precio).
-- **Página de detalle** por corte/producto.
-- **Modo oscuro** (opcional).
-- **Accesibilidad**: mejorar etiquetas ARIA y contraste donde haga falta.
-- **SEO básico**: meta tags por página.
-- **Pasarela de pago** (si en el futuro quieren vender online).
+El proyecto se encuentra en fase beta.
+
+### Tecnologías actuales
+
+- React 19.
+- Vite.
+- JavaScript.
+- React Router DOM.
+- CSS personalizado.
+- LocalStorage.
+
+### Funcionalidades existentes
+
+- Página principal.
+- Catálogo de cortes masculinos.
+- Catálogo de cortes femeninos.
+- Buscador y filtros.
+- Catálogo de productos.
+- Carrito de compras.
+- Turnero básico.
+- Persistencia local de turnos y carrito.
+- Galería de referencias.
+- Página de equipo en estado placeholder.
+- Página de contacto con integración mediante enlace de WhatsApp.
+- Diseño responsive.
+
+### Limitaciones actuales
+
+- No existe backend.
+- No existe base de datos.
+- Los datos comerciales se almacenan localmente.
+- No existe autenticación.
+- No existe panel administrativo.
+- Los servicios y productos están definidos estáticamente.
+- No existe sincronización entre dispositivos.
+- El turnero no garantiza disponibilidad global.
+- Los datos de contacto y precios son de demostración.
+- No existe un sistema real de ventas ni control de inventario.
 
 ---
+
+# ROADMAP
+
+## FASE 1 — Backend y base de datos
+
+- [ ] Crear proyecto ASP.NET Core Web API.
+- [ ] Configurar SQL Server.
+- [ ] Configurar Entity Framework Core.
+- [ ] Crear modelos y entidades.
+- [ ] Diseñar relaciones entre tablas.
+- [ ] Crear migraciones.
+- [ ] Configurar conexión con React.
+- [ ] Implementar API REST.
+- [ ] Implementar validaciones del servidor.
+- [ ] Implementar manejo centralizado de errores.
+- [ ] Configurar Swagger.
+- [ ] Separar entornos de desarrollo y producción.
+- [ ] Implementar transacciones y control de concurrencia.
+
+## FASE 2 — Autenticación y seguridad
+
+- [ ] Implementar inicio de sesión.
+- [ ] Implementar registro controlado.
+- [ ] Implementar recuperación de contraseña.
+- [ ] Implementar JWT.
+- [ ] Crear roles de usuario.
+- [ ] Crear permisos por módulo.
+- [ ] Proteger rutas del frontend.
+- [ ] Proteger endpoints del backend.
+- [ ] Implementar cierre de sesión.
+- [ ] Configurar almacenamiento seguro de contraseñas.
+- [ ] Implementar auditoría de operaciones.
+- [ ] Configurar protección contra ataques comunes.
+
+## FASE 3 — Panel administrativo
+
+- [ ] Crear layout administrativo.
+- [ ] Crear dashboard.
+- [ ] Crear menú lateral.
+- [ ] Crear panel de usuarios.
+- [ ] Crear panel de clientes.
+- [ ] Crear panel de empleados.
+- [ ] Crear panel de servicios.
+- [ ] Crear panel de productos.
+- [ ] Crear panel de promociones.
+- [ ] Crear configuración del establecimiento.
+- [ ] Implementar indicadores principales.
+- [ ] Implementar filtros y búsquedas.
+
+## FASE 4 — Gestión de turnos
+
+- [ ] Conectar turnero con backend.
+- [ ] Guardar reservas en SQL Server.
+- [ ] Implementar selección de profesional.
+- [ ] Implementar disponibilidad por empleado.
+- [ ] Configurar horarios laborales.
+- [ ] Configurar días no laborables.
+- [ ] Implementar duración automática por servicio.
+- [ ] Evitar reservas superpuestas.
+- [ ] Implementar confirmación de reservas.
+- [ ] Implementar cancelación.
+- [ ] Implementar reprogramación.
+- [ ] Implementar estados de turnos.
+- [ ] Crear agenda diaria.
+- [ ] Crear agenda semanal.
+- [ ] Crear agenda mensual.
+- [ ] Implementar historial de reservas.
+- [ ] Implementar lista de espera.
+- [ ] Implementar bloqueos de horarios.
+
+## FASE 5 — Gestión de empleados
+
+- [ ] Registrar empleados.
+- [ ] Editar empleados.
+- [ ] Desactivar empleados.
+- [ ] Crear perfiles profesionales.
+- [ ] Agregar fotografías.
+- [ ] Asignar especialidades.
+- [ ] Asignar servicios.
+- [ ] Configurar horarios individuales.
+- [ ] Registrar ausencias.
+- [ ] Consultar agendas individuales.
+- [ ] Registrar servicios realizados.
+- [ ] Implementar cálculo de comisiones.
+
+## FASE 6 — Gestión de clientes
+
+- [ ] Crear registro de clientes.
+- [ ] Editar información.
+- [ ] Consultar historial de turnos.
+- [ ] Consultar historial de compras.
+- [ ] Registrar preferencias.
+- [ ] Registrar observaciones.
+- [ ] Implementar búsqueda de clientes.
+- [ ] Identificar clientes frecuentes.
+- [ ] Implementar programa de fidelización.
+- [ ] Implementar puntos y recompensas.
+- [ ] Implementar promociones personalizadas.
+
+## FASE 7 — Gestión de servicios
+
+- [ ] Crear servicios dinámicamente.
+- [ ] Editar servicios.
+- [ ] Eliminar o desactivar servicios.
+- [ ] Crear categorías.
+- [ ] Configurar precios.
+- [ ] Configurar duración.
+- [ ] Agregar imágenes.
+- [ ] Asignar profesionales.
+- [ ] Implementar promociones.
+- [ ] Crear combos de servicios.
+
+## FASE 8 — Productos e inventario
+
+- [ ] Conectar catálogo con la base de datos.
+- [ ] Implementar ABM de productos.
+- [ ] Implementar categorías.
+- [ ] Implementar control de stock.
+- [ ] Registrar entradas de mercadería.
+- [ ] Registrar salidas.
+- [ ] Descontar stock automáticamente en ventas.
+- [ ] Implementar alertas de stock bajo.
+- [ ] Crear historial de movimientos.
+- [ ] Implementar proveedores.
+- [ ] Registrar compras y reposiciones.
+
+## FASE 9 — Ventas y caja
+
+- [ ] Crear módulo de punto de venta.
+- [ ] Registrar ventas de servicios.
+- [ ] Registrar ventas de productos.
+- [ ] Combinar servicios y productos.
+- [ ] Aplicar descuentos.
+- [ ] Registrar métodos de pago.
+- [ ] Implementar pagos parciales.
+- [ ] Crear historial de ventas.
+- [ ] Implementar anulación controlada.
+- [ ] Crear apertura de caja.
+- [ ] Crear cierre de caja.
+- [ ] Registrar ingresos y egresos.
+- [ ] Implementar arqueo.
+- [ ] Crear comprobantes internos.
+- [ ] Registrar gastos operativos.
+
+## FASE 10 — Notificaciones
+
+- [ ] Confirmaciones de turnos.
+- [ ] Recordatorios automáticos.
+- [ ] Avisos de cancelación.
+- [ ] Avisos de reprogramación.
+- [ ] Notificaciones por correo.
+- [ ] Integración oficial con WhatsApp Business.
+- [ ] Notificaciones administrativas.
+- [ ] Promociones para clientes.
+- [ ] Recordatorios personalizados.
+
+## FASE 11 — Sitio público y personalización
+
+- [ ] Completar presentación del equipo.
+- [ ] Implementar galería de trabajos reales.
+- [ ] Implementar fotografías antes/después.
+- [ ] Reemplazar datos de demostración.
+- [ ] Configurar dirección y horarios reales.
+- [ ] Configurar redes sociales.
+- [ ] Conectar catálogo con backend.
+- [ ] Conectar productos con backend.
+- [ ] Personalizar identidad visual.
+- [ ] Permitir administrar textos e imágenes.
+- [ ] Mejorar formulario de contacto.
+- [ ] Implementar reseñas y testimonios.
+
+## FASE 12 — Reportes y estadísticas
+
+- [ ] Reportes diarios.
+- [ ] Reportes semanales.
+- [ ] Reportes mensuales.
+- [ ] Reportes anuales.
+- [ ] Estadísticas de turnos.
+- [ ] Estadísticas de clientes.
+- [ ] Estadísticas de servicios.
+- [ ] Estadísticas de productos.
+- [ ] Reportes de ingresos.
+- [ ] Reportes de gastos.
+- [ ] Reportes de comisiones.
+- [ ] Exportación PDF.
+- [ ] Exportación Excel.
+- [ ] Exportación CSV.
+
+## FASE 13 — Seguridad y mantenimiento
+
+- [ ] Configurar HTTPS.
+- [ ] Implementar validaciones completas.
+- [ ] Proteger información personal.
+- [ ] Implementar auditoría.
+- [ ] Implementar registros de errores.
+- [ ] Configurar copias de seguridad.
+- [ ] Probar restauración de respaldos.
+- [ ] Implementar política de retención de datos.
+- [ ] Revisar permisos.
+- [ ] Realizar pruebas de seguridad.
+- [ ] Documentar procedimientos de recuperación.
+
+## FASE 14 — Optimización y publicación
+
+- [ ] Optimizar imágenes.
+- [ ] Mejorar rendimiento.
+- [ ] Revisar diseño responsive.
+- [ ] Mejorar accesibilidad.
+- [ ] Implementar SEO.
+- [ ] Configurar metadatos.
+- [ ] Configurar dominio.
+- [ ] Configurar hosting.
+- [ ] Publicar backend.
+- [ ] Publicar frontend.
+- [ ] Configurar base de datos de producción.
+- [ ] Implementar entorno de pruebas.
+- [ ] Realizar pruebas integrales.
+- [ ] Realizar pruebas en dispositivos reales.
+- [ ] Preparar documentación de instalación.
+- [ ] Preparar manual de usuario.
+- [ ] Preparar entrega al cliente.
+
+---
+
+# FUNCIONALIDADES FUTURAS
+
+Estas funcionalidades quedan previstas para futuras versiones:
+
+- [ ] Sistema multiempresa.
+- [ ] Administración multisucursal.
+- [ ] Reservas con seña.
+- [ ] Integración con Mercado Pago.
+- [ ] Integración con ARCA.
+- [ ] Aplicación PWA.
+- [ ] Aplicación móvil.
+- [ ] Tarjetas de regalo.
+- [ ] Planes de suscripción.
+- [ ] Programa VIP.
+- [ ] Sistema avanzado de comisiones.
+- [ ] Dominio personalizado por establecimiento.
+- [ ] Panel de estadísticas avanzado.
+
+---
+
+## Criterios para considerar terminado el proyecto
+
+El sistema no se considerará listo para producción hasta cumplir con los siguientes requisitos:
+
+1. Todos los datos importantes deben persistir en la base de datos.
+2. Las reservas deben sincronizarse entre dispositivos.
+3. Los horarios no deben poder reservarse simultáneamente.
+4. Los permisos deben verificarse desde el backend.
+5. Las operaciones administrativas deben estar protegidas.
+6. Las ventas deben actualizar correctamente el inventario.
+7. Los datos deben contar con copias de seguridad.
+8. Los módulos principales deben superar las pruebas funcionales.
+9. La interfaz debe funcionar correctamente en escritorio y dispositivos móviles.
+10. El sistema debe estar publicado y configurado en un entorno seguro.
+
+---
+
+## Filosofía de desarrollo
+
+El proyecto se desarrollará de manera modular.
+
+Cada módulo deberá contar con:
+
+- Componentes independientes.
+- Servicios de comunicación con API.
+- Validaciones.
+- Manejo de errores.
+- Integración con la base de datos cuando corresponda.
+- Pruebas funcionales.
+- Documentación.
+
+Las funcionalidades se implementarán progresivamente, priorizando la seguridad, la consistencia de los datos y la experiencia del usuario.
+
+El objetivo final es disponer de una plataforma profesional, escalable, configurable y reutilizable para diferentes establecimientos de peluquería y belleza.
+
+
 
 ## Notas
 
